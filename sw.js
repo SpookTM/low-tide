@@ -1,4 +1,4 @@
-const V='lowtide-eb12686e',F=['./','index.html','manifest.webmanifest','icon-180.png','icon-192.png'];
+const V='lowtide-190b7912',F=['./','index.html','manifest.webmanifest','icon-180.png','icon-192.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('lowtide-')&&n!==V).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 /* newest version when online, the saved one when not */
